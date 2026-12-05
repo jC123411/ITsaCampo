@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: pupc-family-guide
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PUPC_DATA_DIR
+        value: /var/data
+      - key: SESSION_SECRET
+        generateValue: true
+    disk:
+      name: pupc-data
+      mountPath: /var/data
+      sizeGB: 1

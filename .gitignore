@@ -1,0 +1,6 @@
+node_modules/
+private-data/
+.env
+*.sqlite
+*.sqlite-*
+session-secret

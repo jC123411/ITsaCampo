@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174a43">
+  <meta name="description" content="A practical, privacy-first guide for families seeking official information about a person in police custody." />
+  <title>PUPC Family Guide | Find the next step</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f4ed;
+      --white: #fffefa;
+      --ink: #1b302d;
+      --muted: #566a65;
+      --green: #174a43;
+      --green-deep: #103c37;
+      --mint: #dce9df;
+      --coral: #c85e47;
+      --gold: #e5b34d;
+      --line: #d8ded5;
+      --font-body: "DM Sans", sans-serif;
+      --font-display: "Newsreader", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 var(--font-body);
+    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .notice {
+      padding: 9px 24px;
+      background: var(--green-deep);
+      color: #f6f5ed;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+    .notice strong { color: #f0c96d; font-weight: 600; }
+    .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 82px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .brand-name { display: block; font-size: 14px; font-weight: 700; line-height: 1.2; }
+    .brand-caption { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .site-nav { display: flex; gap: 28px; align-items: center; }
+    .site-nav a { color: var(--muted); font-size: 13px; text-decoration: none; }
+    .site-nav a:hover { color: var(--green); }
+    .nav-action, .primary-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 3px;
+      background: var(--coral);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .18s ease, transform .18s ease;
+    }
+    .nav-action:hover, .primary-action:hover { background: #a94735; transform: translateY(-1px); }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr);
+      align-items: center;
+      gap: clamp(36px, 7vw, 88px);
+      padding: 56px 0 52px;
+    }
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--coral);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    h1, h2 { font-family: var(--font-display); font-weight: 500; }
+    h1 { max-width: 610px; margin-bottom: 18px; font-size: clamp(42px, 5vw, 58px); line-height: 1.04; }
+    .intro-copy { max-width: 525px; margin: 0; color: var(--muted); font-size: 17px; }
+    .intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 28px; }
+    .text-action { color: var(--green); font-size: 13px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .photo-wrap { position: relative; min-width: 0; }
+    .photo-wrap img {
+      display: block;
+      width: 100%;
+      height: 286px;
+      object-fit: cover;
+      border-radius: 2px;
+      background: var(--mint);
+    }
+    .photo-caption {
+      position: absolute;
+      right: -14px;
+      bottom: 18px;
+      max-width: 220px;
+      padding: 13px 16px;
+      background: var(--white);
+      border-left: 3px solid var(--gold);
+      box-shadow: 0 8px 26px rgb(27 48 45 / 10%);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .photo-caption strong { display: block; margin-bottom: 3px; color: var(--green); }
+    .quick-path { background: var(--green); color: #f9f8f0; }
+    .quick-path-inner { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); align-items: center; gap: 22px; padding: 25px 0; }
+    .quick-title { margin: 0; color: #f1ce7b; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .quick-step { display: flex; align-items: center; gap: 11px; color: #e2ebe4; font-size: 13px; }
+    .step-number { display: grid; flex: 0 0 28px; place-items: center; width: 28px; height: 28px; border: 1px solid #87a69a; border-radius: 50%; color: #f1ce7b; font-size: 11px; }
+    .section { padding: 64px 0; }
+    .section-heading { max-width: 690px; margin-bottom: 34px; }
+    h2 { margin-bottom: 12px; font-size: clamp(34px, 4vw, 46px); line-height: 1.08; }
+    .section-heading > p:last-child { max-width: 590px; margin: 0; color: var(--muted); }
+    .prepare { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; align-items: start; }
+    .prepare-aside { position: sticky; top: 24px; }
+    .prepare-aside .section-heading { margin-bottom: 0; }
+    .privacy-note { display: flex; gap: 12px; margin-top: 26px; padding-top: 19px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .privacy-symbol { color: var(--green); font-size: 18px; line-height: 1; }
+    .question-tool { padding: 26px 28px 24px; background: var(--white); border-top: 3px solid var(--green); box-shadow: 0 12px 34px rgb(27 48 45 / 6%); }
+    .question-tool h3 { margin-bottom: 5px; font-size: 17px; }
+    .tool-hint { margin: 0 0 17px; color: var(--muted); font-size: 12px; }
+    .question-option { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #e8ebe4; cursor: pointer; }
+    .question-option input { width: 17px; height: 17px; flex: 0 0 17px; margin: 3px 0 0; accent-color: var(--green); }
+    .question-option span { font-size: 13px; line-height: 1.45; }
+    .tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 17px; }
+    .secondary-action {
+      min-height: 42px;
+      padding: 0 15px;
+      border: 1px solid var(--green);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .secondary-action:hover { background: var(--mint); }
+    .tool-status { min-height: 20px; margin: 0; color: var(--muted); font-size: 11px; }
+    .generated-questions { margin-top: 22px; padding-top: 17px; border-top: 1px solid var(--line); }
+    .generated-questions[hidden] { display: none; }
+    .generated-questions h4 { margin: 0 0 8px; font-size: 12px; }
+    .generated-questions ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 12px; }
+    .generated-questions li + li { margin-top: 6px; }
+    .questions-layout { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 44px; }
+    .question-topic { padding: 23px 0; border-top: 1px solid var(--line); }
+    .question-topic h3 { margin-bottom: 6px; font-size: 15px; }
+    .question-topic p { margin: 0; color: var(--muted); font-size: 13px; }
+    .details-band { background: #e6ece2; }
+    .details-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 72px; }
+    .details-grid .section-heading { margin-bottom: 0; }
+    .ready-list { margin: 0; padding: 0; list-style: none; }
+    .ready-list li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid #cbd6cc; font-size: 13px; }
+    .ready-list li::before { content: "✓"; color: var(--coral); font-weight: 700; }
+    .support-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .support-item { padding-top: 18px; border-top: 2px solid var(--green); }
+    .support-item h3 { margin-bottom: 8px; font-size: 15px; }
+    .support-item p { margin: 0; color: var(--muted); font-size: 13px; }
+    .email-update { padding: 28px; background: var(--white); border-top: 3px solid var(--coral); }
+    .email-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .email-field { display: grid; gap: 6px; }
+    .email-field.full { grid-column: 1 / -1; }
+    .email-field label, .consent-label { font-size: 12px; font-weight: 700; }
+    .email-field input, .email-field textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 2px; background: #fff; color: var(--ink); font: 13px/1.5 var(--font-body); }
+    .email-field textarea { min-height: 84px; resize: vertical; }
+    .field-hint { margin: 0; color: var(--muted); font-size: 11px; }
+    .consent-label { display: flex; gap: 9px; align-items: flex-start; margin: 18px 0; font-weight: 500; }
+    .consent-label input { flex: 0 0 16px; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--green); }
+    .email-status { min-height: 20px; margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+    .closing-note { margin-top: 38px; padding: 18px 20px; background: #f2e7d0; color: #58452a; font-size: 12px; }
+    footer { padding: 24px 0; background: var(--green-deep); color: #dce7dc; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 11px; }
+    .footer-inner p { margin: 0; }
+    .footer-inner a { color: #f1ce7b; }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 36px, 560px); }
+      .site-header { min-height: 70px; }
+      .site-nav a:not(.nav-action) { display: none; }
+      .site-nav { gap: 0; }
+      .nav-action { min-height: 40px; padding: 0 12px; font-size: 12px; }
+      .intro { grid-template-columns: 1fr; gap: 30px; padding: 48px 0; }
+      h1 { font-size: 48px; }
+      .photo-wrap img { height: 240px; }
+      .photo-caption { right: 10px; bottom: 10px; }
+      .quick-path-inner { grid-template-columns: 1fr; gap: 13px; padding: 22px 0; }
+      .quick-title { margin-bottom: 3px; }
+      .section { padding: 56px 0; }
+      .prepare, .details-grid { grid-template-columns: 1fr; gap: 28px; }
+      .prepare-aside { position: static; }
+      .questions-layout { grid-template-columns: 1fr; }
+      .support-grid { grid-template-columns: 1fr; gap: 23px; }
+      .email-update { padding: 21px 17px; }
+      .email-grid { grid-template-columns: 1fr; gap: 14px; }
+      .email-field.full { grid-column: auto; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="notice"><strong>Independent family guide</strong> &nbsp;·&nbsp; This is not a police or government service.</div>
+  <header class="shell site-header">
+    <a class="brand" href="#top" aria-label="PUPC Family Guide home">
+      <span class="brand-mark" aria-hidden="true">PUPC</span>
+      <span><span class="brand-name">PUPC Family Guide</span><span class="brand-caption">Persons Under Police Custody</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#prepare">Prepare questions</a>
+      <a href="#support">Get support</a>
+      <a class="nav-action" href="/dashboard.html">Private portal</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="shell intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A steady first step for families</p>
+        <h1 id="page-title">Looking for someone in police custody?</h1>
+        <p class="intro-copy">A practical guide to contacting the right official channel, asking who made the arrest, and finding out what happens next.</p>
+        <div class="intro-actions">
+          <a class="primary-action" href="#prepare">Prepare questions</a>
+          <a class="text-action" href="/dashboard.html">Sign in to the private portal</a>
+        </div>
+      </div>
+      <div class="photo-wrap">
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="People meeting around a table to review information" fetchpriority="high">
+        <div class="photo-caption"><strong>Start with verified information.</strong> Contact the station or agency directly; procedures differ by location.</div>
+      </div>
+    </section>
+
+    <section class="quick-path" aria-label="Three steps to get started">
+      <div class="shell quick-path-inner">
+        <p class="quick-title">A simple starting point</p>
+        <div class="quick-step"><span class="step-number">01</span><span>Contact the station or agency</span></div>
+        <div class="quick-step"><span class="step-number">02</span><span>Confirm identity and location</span></div>
+        <div class="quick-step"><span class="step-number">03</span><span>Ask about the case and next steps</span></div>
+      </div>
+    </section>
+
+    <section class="shell section prepare" id="prepare" aria-labelledby="prepare-title">
+      <div class="prepare-aside">
+        <div class="section-heading">
+          <p class="eyebrow">Keep the conversation clear</p>
+          <h2 id="prepare-title">Build your question list</h2>
+          <p>Select what you need to confirm. Your list is made in this browser only; this guide does not collect names, case numbers, or custody records.</p>
+        </div>
+        <div class="privacy-note"><span class="privacy-symbol" aria-hidden="true">●</span><span>For privacy, don't post a person's name, case reference, ID, or location on a public website or social media.</span></div>
+      </div>
+      <div class="question-tool" aria-label="Question list builder">
+        <h3>What would you like to ask?</h3>
+        <p class="tool-hint">Choose any that apply. You can edit the list before calling.</p>
+        <label class="question-option"><input type="checkbox" value="Could you confirm whether they are currently in your custody and which station or facility they are at?" checked><span>Where are they being held right now?</span></label>
+        <label class="question-option"><input type="checkbox" value="Which unit made the arrest, and what is the official contact channel for the officer or case desk handling it?" checked><span>Which unit made the arrest, and who can I contact?</span></label>
+        <label class="question-option"><input type="checkbox" value="What is the case or reference number, and how can I confirm it through an official channel?"><span>What is the case or reference number?</span></label>
+        <label class="question-option"><input type="checkbox" value="Has there been a transfer, or is one expected? Which official location should I contact for updates?"><span>Has there been a transfer or change of location?</span></label>
+        <label class="question-option"><input type="checkbox" value="How can the person contact a lawyer or legal-aid service, and what are the local rules for visits or updates?"><span>How can they contact legal help, and what are the visit rules?</span></label>
+        <label class="question-option"><input type="checkbox" value="What should the family do next, and which official desk should we contact for the next update?"><span>What should our family do next?</span></label>
+        <div class="tool-actions">
+          <button class="primary-action" id="build-list" type="button">Show my questions</button>
+          <button class="secondary-action" id="copy-list" type="button" hidden>Copy list</button>
+          <p class="tool-status" id="tool-status" aria-live="polite"></p>
+        </div>
+        <div class="generated-questions" id="generated-questions" aria-live="polite" hidden>
+          <h4>Your questions</h4>
+          <ol id="question-output"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" id="support" aria-labelledby="support-title">
+      <div class="section-heading">
+        <p class="eyebrow">If you need more help</p>
+        <h2 id="support-title">Use trusted, local support</h2>
+        <p>This guide is general information, not legal advice and not a way to search police records.</p>
+      </div>
+      <div class="support-grid">
+        <article class="support-item"><h3>Ask for the official channel</h3><p>Use a station or agency contact listed on its verified website or official documents. Avoid sharing sensitive details with unverified callers or accounts.</p></article>
+        <article class="support-item"><h3>Contact a lawyer or legal-aid group</h3><p>A qualified local professional can explain the process and advise what information the family can request in your jurisdiction.</p></article>
+      </div>
+      <div class="closing-note"><strong>Urgent safety concern?</strong> Contact the relevant local emergency service or the official agency directly. This independent guide is not monitored and cannot locate a person or respond to emergencies.</div>
+    </section>
+
+    <section class="shell section" id="email-update" aria-labelledby="email-title">
+      <div class="section-heading">
+        <p class="eyebrow">A family member sends it</p>
+        <h2 id="email-title">Prepare an email update</h2>
+        <p>This creates a draft in your email app for you to review and send. It does not send automatically or save the information on this site.</p>
+      </div>
+      <form class="email-update" id="family-email-form">
+        <div class="email-grid">
+          <div class="email-field full">
+            <label for="family-recipients">Recipients’ email addresses</label>
+            <textarea id="family-recipients" name="recipients" placeholder="Separate addresses with commas or new lines" autocomplete="off" required></textarea>
+            <p class="field-hint">Only include relatives who should receive this update and whose addresses you have verified.</p>
+          </div>
+          <div class="email-field">
+            <label for="person-name">Person this update is about (optional)</label>
+            <input id="person-name" name="person" type="text" maxlength="100" autocomplete="off">
+          </div>
+          <div class="email-field">
+            <label for="family-update-text">Brief update</label>
+            <textarea id="family-update-text" name="update" maxlength="700" placeholder="Share only what recipients need to know." required></textarea>
+          </div>
+        </div>
+        <label class="consent-label"><input id="recipient-consent" type="checkbox" required><span>I have permission to share this update with these recipients, and I have checked that the information is appropriate to email.</span></label>
+        <button class="primary-action" type="submit">Open email draft</button>
+        <p class="email-status" id="email-status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <p>PUPC Family Guide · Independent information resource</p>
+      <p>Procedures vary by location. Verify details with an official source.</p>
+    </div>
+  </footer>
+
+  <script>
+    const buildButton = document.querySelector("#build-list");
+    const copyButton = document.querySelector("#copy-list");
+    const output = document.querySelector("#question-output");
+    const result = document.querySelector("#generated-questions");
+    const status = document.querySelector("#tool-status");
+    const emailForm = document.querySelector("#family-email-form");
+    const emailStatus = document.querySelector("#email-status");
+    let questionText = "";
+
+    function buildQuestionList() {
+      const selectedQuestions = Array.from(document.querySelectorAll(".question-option input:checked"));
+      output.replaceChildren();
+      questionText = selectedQuestions.map((input) => input.value).join("\n");
+
+      for (const question of selectedQuestions) {
+        const item = document.createElement("li");
+        item.textContent = question.value;
+        output.append(item);
+      }
+
+      result.hidden = false;
+      copyButton.hidden = selectedQuestions.length === 0;
+      status.textContent = selectedQuestions.length ? `${selectedQuestions.length} questions ready. Nothing has been sent.` : "Select at least one question to build a list.";
+    }
+
+    buildButton.addEventListener("click", buildQuestionList);
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(questionText);
+        status.textContent = "Question list copied. Nothing has been sent.";
+      } catch {
+        status.textContent = "Your list is ready above. Select and copy it manually.";
+      }
+    });
+
+    emailForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const recipients = document.querySelector("#family-recipients").value
+        .split(/[\n,;]+/)
+        .map((address) => address.trim())
+        .filter(Boolean);
+      const validAddress = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
+
+      if (!recipients.length || recipients.some((address) => !validAddress.test(address))) {
+        emailStatus.textContent = "Check the recipient addresses. Separate valid email addresses with commas or new lines.";
+        return;
+      }
+
+      const person = document.querySelector("#person-name").value.trim();
+      const update = document.querySelector("#family-update-text").value.trim();
+      const body = `${person ? `Update about ${person}:\n\n` : "Family update:\n\n"}${update}\n\nPlease verify any details through the relevant official channel.`;
+      const mailto = `mailto:${recipients.join(",")}?subject=${encodeURIComponent("Family update")}&body=${encodeURIComponent(body)}`;
+
+      if (mailto.length > 1800) {
+        emailStatus.textContent = "The draft is too long to open reliably. Shorten the update or remove some recipients.";
+        return;
+      }
+
+      emailStatus.textContent = "Opening your email app. Review the recipients and message before sending.";
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>

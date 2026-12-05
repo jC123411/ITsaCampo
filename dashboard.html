@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174a43">
+  <meta name="referrer" content="no-referrer">
+  <title>Private Portal | PUPC Family Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --paper:#f5f4ed; --white:#fffefa; --ink:#1b302d; --muted:#566a65; --green:#174a43; --deep:#103c37; --mint:#dce9df; --coral:#c85e47; --gold:#e5b34d; --line:#d8ded5; --body:"DM Sans",sans-serif; --display:"Newsreader",Georgia,serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 var(--body); }
+    button,input,textarea,select { font:inherit; }
+    a { color:var(--green); }
+    :focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .top { background:var(--deep); color:#f6f5ed; }
+    .top-inner { width:min(1060px,calc(100% - 40px)); min-height:68px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:11px; color:inherit; text-decoration:none; }
+    .mark { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--green); font-size:11px; font-weight:700; }
+    .brand strong { display:block; font-size:13px; }
+    .brand small { display:block; margin-top:3px; color:#d5e0d7; font-size:10px; }
+    .top a.back { color:#f1ce7b; font-size:12px; }
+    main { width:min(1060px,calc(100% - 40px)); margin:0 auto; padding:46px 0 70px; }
+    .eyebrow { margin:0 0 9px; color:var(--coral); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    h1,h2 { font-family:var(--display); font-weight:500; }
+    h1 { margin:0 0 9px; font-size:44px; line-height:1.05; }
+    h2 { margin:0 0 7px; font-size:30px; line-height:1.1; }
+    .lead { max-width:620px; margin:0; color:var(--muted); font-size:13px; }
+    .panel { margin-top:26px; padding:24px; background:var(--white); border-top:3px solid var(--green); box-shadow:0 10px 28px rgb(27 48 45 / 5%); }
+    .panel h2 { font-size:25px; }
+    .hint,.status { margin:0; color:var(--muted); font-size:12px; }
+    .status { min-height:20px; margin-top:12px; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px; }
+    .field { display:grid; gap:6px; }
+    .field.full { grid-column:1/-1; }
+    .field label { font-size:12px; font-weight:700; }
+    .field input,.field textarea,.field select { width:100%; min-height:42px; padding:10px 11px; border:1px solid var(--line); border-radius:2px; background:#fff; color:var(--ink); font-size:13px; }
+    .field textarea { min-height:82px; resize:vertical; }
+    .field select[multiple] { min-height:110px; }
+    .primary,.secondary,.quiet { min-height:40px; padding:0 14px; border:0; border-radius:3px; font-size:12px; font-weight:700; cursor:pointer; }
+    .primary { background:var(--coral); color:#fff; }
+    .primary:hover { background:#a94735; }
+    .secondary { border:1px solid var(--green); background:transparent; color:var(--green); }
+    .secondary:hover { background:var(--mint); }
+    .quiet { padding:0; background:transparent; color:var(--green); text-decoration:underline; text-underline-offset:3px; }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:17px; }
+    .appbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; padding:18px 0 8px; border-bottom:1px solid var(--line); }
+    .user-label { color:var(--muted); font-size:12px; }
+    .records { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px; }
+    .record { min-width:0; padding:18px; background:var(--white); border-left:3px solid var(--green); }
+    .record h3 { margin:0 0 12px; font-size:17px; overflow-wrap:anywhere; }
+    .record dl { display:grid; grid-template-columns:130px minmax(0,1fr); gap:8px 12px; margin:0; font-size:12px; }
+    .record dt { color:var(--muted); }
+    .record dd { margin:0; overflow-wrap:anywhere; white-space:pre-wrap; }
+    .record .actions button { white-space:normal; }
+    .record .actions { margin-top:14px; }
+    [hidden] { display:none !important; }
+    .warning { margin-top:24px; padding:14px 16px; background:#f2e7d0; color:#58452a; font-size:11px; }
+    @media(max-width:680px) { main { padding-top:34px; } h1 { font-size:38px; } .form-grid,.records { grid-template-columns:1fr; } .field.full { grid-column:auto; } .panel { padding:19px 16px; } .record dl { grid-template-columns:105px minmax(0,1fr); } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="PUPC Family Guide home"><span class="mark" aria-hidden="true">PUPC</span><span><strong>Private admin portal</strong><small>Persons Under Police Custody</small></span></a>
+      <a class="back" href="/">Back to family guide</a>
+    </div>
+  </header>
+  <main>
+    <section id="welcome">
+      <p class="eyebrow">Private access</p>
+      <h1>Custody information admin portal</h1>
+      <p class="lead">Administrator sign-in. Family members receive updates by email and do not need an account.</p>
+    </section>
+
+    <section class="panel" id="login-panel" aria-labelledby="login-title">
+      <h2 id="login-title">Administrator sign in</h2>
+      <form id="login-form">
+        <div class="form-grid">
+          <div class="field"><label for="login-email">Email</label><input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required></div>
+          <div class="field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required></div>
+        </div>
+        <div class="actions"><button class="primary" type="submit">Sign in</button></div>
+        <p class="status" id="login-status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="portal" hidden>
+      <div class="appbar">
+        <div><p class="eyebrow" id="role-label">Signed in</p><p class="user-label" id="current-user"></p></div>
+        <button class="secondary" id="logout-button" type="button">Sign out</button>
+      </div>
+
+      <section id="admin-panel" class="panel" aria-labelledby="admin-title" hidden>
+        <p class="eyebrow">Admin controls</p>
+        <h2 id="admin-title">Add custody information</h2>
+        <p class="hint">Enter verified details only. Records are private to administrators. Prepare an email update for the family after saving.</p>
+        <form id="record-form">
+          <input id="record-id" type="hidden">
+          <div class="form-grid">
+            <div class="field"><label for="person-name">Person's name</label><input id="person-name" maxlength="120" required></div>
+            <div class="field"><label for="arresting-party">Who captured them — officer or unit</label><input id="arresting-party" maxlength="180" placeholder="Officer name or police unit" required></div>
+            <div class="field"><label for="capture-date">Capture date and time (optional)</label><input id="capture-date" type="datetime-local"></div>
+            <div class="field"><label for="custody-location">Current custody location</label><input id="custody-location" maxlength="180" required></div>
+            <div class="field"><label for="reference-number">Case/reference number (optional)</label><input id="reference-number" maxlength="100"></div>
+            <div class="field"><label for="subpoena-info">Subpoena information (optional)</label><input id="subpoena-info" maxlength="300" placeholder="Status, issuing court, or reference"></div>
+            <div class="field full"><label for="verification-source">How was this information verified?</label><textarea id="verification-source" maxlength="300" placeholder="For example: official station contact, date checked" required></textarea></div>
+            <div class="field full"><label for="family-email-address">Family email address</label><input id="family-email-address" type="email" maxlength="254" placeholder="family@example.com"></div>
+          </div>
+          <div class="actions"><button class="primary" id="save-record" type="submit">Save record</button><button class="secondary" id="cancel-edit" type="button" hidden>Cancel edit</button></div>
+          <p class="status" id="record-status" aria-live="polite"></p>
+          <div class="actions"><button class="secondary" id="email-family-button" type="button">Prepare family email</button></div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="records-title">
+        <p class="eyebrow">Private case information</p>
+        <h2 id="records-title">Custody records</h2>
+        <p class="hint" id="records-hint-text"></p>
+        <div class="records" id="records-list" aria-live="polite"></div>
+        <p class="status" id="records-status" aria-live="polite"></p>
+      </section>
+    </section>
+    <p class="warning"><strong>Handle carefully.</strong> This portal is a private family tool, not an official police database. Verify information directly with an official source. Do not publish these details or deploy this app publicly without a security review, HTTPS, and a secure data-hosting plan.</p>
+  </main>
+  <script>
+    const loginPanel = document.querySelector("#login-panel");
+    const portal = document.querySelector("#portal");
+    const loginStatus = document.querySelector("#login-status");
+    const recordsList = document.querySelector("#records-list");
+    let csrfToken = "";
+    let currentRecords = [];
+
+    async function request(url, options = {}) {
+      const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+      if (options.method && options.method !== "GET") headers["X-CSRF-Token"] = csrfToken;
+      const response = await fetch(url, { ...options, headers, credentials: "same-origin" });
+      if (response.status === 204) return null;
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Request failed.");
+      return data;
+    }
+
+    async function loadSession() {
+      const session = await request("/api/auth/session");
+      csrfToken = session.csrfToken;
+      if (session.user) showPortal(session.user);
+    }
+
+    async function showPortal(user) {
+      loginPanel.hidden = true;
+      portal.hidden = false;
+      document.querySelector("#current-user").textContent = user.email;
+      document.querySelector("#role-label").textContent = "Administrator";
+      document.querySelector("#admin-panel").hidden = false;
+      document.querySelector("#records-hint-text").textContent = "Private to administrators. Enter a family email on a record to prepare an update.";
+      await loadRecords();
+    }
+
+    function addDetail(list, label, value) {
+      const term = document.createElement("dt");
+      const detail = document.createElement("dd");
+      term.textContent = label;
+      detail.textContent = value || "Not provided";
+      list.append(term, detail);
+    }
+
+    function renderRecords() {
+      recordsList.replaceChildren();
+      for (const record of currentRecords) {
+        const card = document.createElement("article");
+        card.className = "record";
+        const title = document.createElement("h3");
+        title.textContent = record.person_name;
+        const details = document.createElement("dl");
+        addDetail(details, "Who captured them", record.arresting_party);
+        addDetail(details, "Capture date and time", record.capture_date ? new Date(record.capture_date).toLocaleString() : "");
+        addDetail(details, "Custody location", record.custody_location);
+        addDetail(details, "Reference", record.reference_number);
+        addDetail(details, "Subpoena information", record.subpoena_info);
+        addDetail(details, "Verification source", record.verification_source);
+        addDetail(details, "Family email", record.family_email);
+        addDetail(details, "Last updated", record.updated_at);
+        card.append(title, details);
+
+        if (document.querySelector("#admin-panel").hidden === false) {
+          const actions = document.createElement("div");
+          actions.className = "actions";
+          const edit = document.createElement("button");
+          edit.className = "secondary";
+          edit.type = "button";
+          edit.textContent = "Edit record";
+          edit.addEventListener("click", () => editRecord(record));
+          actions.append(edit);
+          card.append(actions);
+        }
+        recordsList.append(card);
+      }
+      document.querySelector("#records-status").textContent = currentRecords.length ? "" : "No custody records have been added.";
+    }
+
+    async function loadRecords() {
+      try {
+        const data = await request("/api/records");
+        currentRecords = data.records;
+        renderRecords();
+      } catch (error) {
+        document.querySelector("#records-status").textContent = error.message;
+      }
+    }
+
+    function editRecord(record) {
+      document.querySelector("#record-id").value = record.id;
+      document.querySelector("#person-name").value = record.person_name;
+      document.querySelector("#arresting-party").value = record.arresting_party;
+      document.querySelector("#capture-date").value = record.capture_date || "";
+      document.querySelector("#custody-location").value = record.custody_location;
+      document.querySelector("#reference-number").value = record.reference_number;
+      document.querySelector("#subpoena-info").value = record.subpoena_info || "";
+      document.querySelector("#verification-source").value = record.verification_source;
+      document.querySelector("#family-email-address").value = record.family_email || "";
+      document.querySelector("#save-record").textContent = "Update record";
+      document.querySelector("#cancel-edit").hidden = false;
+      document.querySelector("#email-family-button").disabled = false;
+      document.querySelector("#admin-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function resetRecordForm() {
+      document.querySelector("#record-form").reset();
+      document.querySelector("#record-id").value = "";
+      document.querySelector("#save-record").textContent = "Save record";
+      document.querySelector("#cancel-edit").hidden = true;
+      document.querySelector("#email-family-button").disabled = true;
+    }
+
+    document.querySelector("#login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      loginStatus.textContent = "Signing in...";
+      try {
+        const data = await request("/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify({ email: document.querySelector("#login-email").value, password: document.querySelector("#login-password").value })
+        });
+        csrfToken = data.csrfToken;
+        await showPortal(data.user);
+      } catch (error) { loginStatus.textContent = error.message; }
+    });
+
+    document.querySelector("#logout-button").addEventListener("click", async () => {
+      try {
+        await request("/api/auth/logout", { method: "POST", body: "{}" });
+        location.reload();
+      } catch (error) { document.querySelector("#records-status").textContent = error.message; }
+    });
+
+    document.querySelector("#record-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const id = document.querySelector("#record-id").value;
+      const payload = {
+        personName: document.querySelector("#person-name").value,
+        arrestingParty: document.querySelector("#arresting-party").value,
+        captureDate: document.querySelector("#capture-date").value,
+        custodyLocation: document.querySelector("#custody-location").value,
+        referenceNumber: document.querySelector("#reference-number").value,
+        verificationSource: document.querySelector("#verification-source").value,
+        familyEmail: document.querySelector("#family-email-address").value,
+        subpoenaInfo: document.querySelector("#subpoena-info").value
+      };
+      const status = document.querySelector("#record-status");
+      status.textContent = "Saving...";
+      try {
+        const saved = await request(id ? `/api/admin/records/${id}` : "/api/admin/records", { method: id ? "PUT" : "POST", body: JSON.stringify(payload) });
+        if (!id && saved && saved.id) {
+          document.querySelector("#record-id").value = saved.id;
+          document.querySelector("#save-record").textContent = "Update record";
+          document.querySelector("#cancel-edit").hidden = false;
+          document.querySelector("#email-family-button").disabled = false;
+        }
+        document.querySelector("#email-family-button").disabled = !document.querySelector("#record-id").value;
+        status.textContent = "Record saved.";
+        await loadRecords();
+      } catch (error) { status.textContent = error.message; }
+    });
+
+    document.querySelector("#cancel-edit").addEventListener("click", resetRecordForm);
+    document.querySelector("#email-family-button").addEventListener("click", () => {
+      const status = document.querySelector("#record-status");
+      const recipient = document.querySelector("#family-email-address").value.trim();
+      if (!recipient) {
+        status.textContent = "Enter the family email address, then save the record.";
+        document.querySelector("#family-email-address").focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) {
+        status.textContent = "Enter a valid family email address.";
+        document.querySelector("#family-email-address").focus();
+        return;
+      }
+
+      const person = document.querySelector("#person-name").value.trim();
+      const capturedBy = document.querySelector("#arresting-party").value.trim();
+      const captureDate = document.querySelector("#capture-date").value;
+      const location = document.querySelector("#custody-location").value.trim();
+      const reference = document.querySelector("#reference-number").value.trim();
+      const subpoenaInfo = document.querySelector("#subpoena-info").value.trim();
+      const verification = document.querySelector("#verification-source").value.trim();
+      const body = [
+        `Family custody update${person ? ` for ${person}` : ""}`,
+        "",
+        `Who captured them: ${capturedBy || "Not provided"}`,
+        `Capture date and time: ${captureDate ? new Date(captureDate).toLocaleString() : "Not provided"}`,
+        `Current custody location: ${location || "Not provided"}`,
+        `Case/reference number: ${reference || "Not provided"}`,
+        `Subpoena information: ${subpoenaInfo || "Not provided"}`,
+        `Information verified: ${verification || "Not provided"}`,
+        "",
+        "Please verify all details through the relevant official source."
+      ].join("\n");
+      const gmailUrl =
+        "https://mail.google.com/mail/?view=cm&fs=1" +
+        `&to=${encodeURIComponent(recipient)}` +
+        `&su=${encodeURIComponent("Family custody update")}` +
+        `&body=${encodeURIComponent(body)}`;
+      status.textContent = "Opening a Gmail draft. Review the recipient and message, then send it.";
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    });
+
+    loadSession().catch((error) => { loginStatus.textContent = error.message; });
+  </script>
+</body>
+</html>

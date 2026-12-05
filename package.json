@@ -1,0 +1,22 @@
+{
+  "name": "pupc-family-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private family information portal for Persons Under Police Custody",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "create-admin": "node setup-admin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^12.2.0",
+    "connect-sqlite3": "^0.9.16",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0"
+  }
+}
